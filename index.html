@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>アナウンサーにチャレンジ！</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="home" class="screen" aria-labelledby="title">
+      <h1 id="title">アナウンサーにチャレンジ！</h1>
+
+      <svg class="mascot" viewBox="0 0 320 180" role="img"
+           aria-label="ニコニコマークが、こんにちは！と話しています">
+        <circle cx="88" cy="100" r="65" fill="#ffda64"
+                stroke="#925811" stroke-width="4"/>
+        <ellipse cx="66" cy="84" rx="6" ry="10" fill="#39284d"/>
+        <ellipse cx="110" cy="84" rx="6" ry="10" fill="#39284d"/>
+        <circle cx="53" cy="104" r="9" fill="#ff9aa8"/>
+        <circle cx="123" cy="104" r="9" fill="#ff9aa8"/>
+        <path d="M68 105 Q88 116 108 105 Q102 136 88 136 Q74 136 68 105Z"
+              fill="#a32d6a"/>
+        <path d="M174 19 H286 Q304 19 304 37 V66 Q304 84 286 84
+                 H190 L157 105 L166 82 Q155 77 155 66 V37 Q155 19 174 19Z"
+              fill="#fff" stroke="#6541a5" stroke-width="4"/>
+        <text x="230" y="59" text-anchor="middle" fill="#39284d"
+              font-size="19" font-weight="bold">こんにちは！</text>
+      </svg>
+
+      <button id="start" type="button">スタート</button>
+      <p id="home-status" class="status" role="status"></p>
+    </section>
+
+    <section id="game" class="screen" aria-labelledby="game-title" hidden>
+      <h2 id="game-title" tabindex="-1">セリフをしゃべってみよう！</h2>
+      <p id="counter" class="badge" hidden></p>
+
+      <div class="stage">
+        <p id="countdown" class="countdown" aria-live="polite"></p>
+
+        <div id="question" class="question" hidden>
+          <p id="line" class="line"></p>
+          <div class="reading">
+            <p id="meter-label">
+              ここまでの<ruby>一致度<rt>いっちど</rt></ruby>：
+              <strong id="live-score">—</strong>
+            </p>
+            <progress id="meter" max="100" value="0"
+                      aria-labelledby="meter-label"></progress>
+            <p class="heard-label">ききとった ことば</p>
+            <p id="heard" class="heard">まだ ありません</p>
+          </div>
+        </div>
+
+        <div id="feedback" class="feedback" role="status" hidden>
+          <strong id="rating"></strong>
+          <span id="round-score"></span>
+        </div>
+      </div>
+
+      <p id="mic-status" class="status" role="status"></p>
+      <button id="back" class="secondary" type="button">もどる</button>
+    </section>
+
+    <section id="results" class="screen" aria-labelledby="result-title" hidden>
+      <div id="confetti" aria-hidden="true"></div>
+      <h2 id="result-title" tabindex="-1">
+        <ruby>結果発表<rt>けっかはっぴょう</rt></ruby>！
+      </h2>
+      <p class="total">
+        <ruby>全体<rt>ぜんたい</rt></ruby>スコア：<strong id="total"></strong>
+      </p>
+      <p id="total-rating" class="total-rating"></p>
+      <ol id="scores" class="scores" aria-label="５問それぞれのスコア"></ol>
+      <button id="again" type="button">もう一度チャレンジ</button>
+      <p id="result-status" class="status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
